@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <style>
+    /* Reset & Base Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      /* Gradient background for subtle depth */
+      background: linear-gradient(135deg, rgb(3, 27, 31) 0%, rgba(244,244,244,1) 100%);
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* Sections scroll offset for sticky header */
+    section { scroll-margin-top: 70px; }
+
+    /* Container */
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 2rem 0; }
+
+    /* Header/Nav */
+    header { background-color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+    nav { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .logo { font-size: 1.5rem; font-weight: bold; color: #007acc; }
+    .nav-links ul { display: flex; list-style: none; }
+    .nav-links li { margin-left: 1.5rem; }
+    .nav-links a { font-size: 1rem; transition: color 0.3s; }
+    .nav-links a:hover { color: #007acc; }
+
+    /* Hero Section */
+    #home .hero { position: relative; background: url('hero-bg.jpg') center/cover no-repeat; height: 80vh; display: flex; align-items: center; justify-content: center; color: #fff; text-align: center; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 0; }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; padding: 0 1rem; }
+    .hero h1 { font-size: 3rem; margin-bottom: 1rem; text-shadow: 0 2px 6px rgba(0,0,0,0.7); }
+    .hero p { font-size: 1.25rem; line-height: 1.4; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+
+    /* About Section */
+    #about { background-color: #fff; padding: 4rem 0; }
+    #about .profile { display: flex; align-items: center; gap: 2rem; }
+    #about img { border-radius: 50%; width: 200px; height: 200px; object-fit: cover; }
+    #about .bio { max-width: 800px; }
+
+    /* Skills Section */
+    #skills { background-color: #fff; padding: 4rem 0; }
+    .skills-box { background-color: #eaf4ff; border: 1px solid #007acc; border-radius: 8px; padding: 2rem; max-width: 600px; margin: 0 auto; }
+    #skills h2 { text-align: center; margin-bottom: 2rem; color: #007acc; }
+    .skills-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .skill-item { background-color: #fff; color: #007acc; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 500; }
+
+    /* Projects Section */
+    #projects { padding: 4rem 0; }
+    #projects h2 { text-align: center; margin-bottom: 2rem; color: #007acc; }
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+    .project-card { background-color: #fff; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); overflow: hidden; transition: transform 0.3s; }
+    .project-card:hover { transform: translateY(-5px); }
+    .project-card img { width: 100%; height: 200px; object-fit: contain; }
+    .project-card-content { padding: 1rem; }
+    .project-card-content h3 { margin-bottom: 0.5rem; font-size: 1.25rem; }
+    .project-card-content p { font-size: 0.95rem; margin-bottom: 1rem; }
+    .project-card-content a { display: inline-block; padding: 0.5rem 1rem; background-color: #007acc; color: #fff; border-radius: 4px; transition: background-color 0.3s; }
+    .project-card-content a:hover { background-color: #005fa3; }
+
+    /* Contact Section */
+    #contact { background-color: #fff; padding: 4rem 0; }
+    #contact h2 { text-align: center; margin-bottom: 2rem; color: #007acc; }
+    .contact-form { max-width: 600px; margin: 0 auto; }
+    .contact-form label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+    .contact-form input, .contact-form textarea { width: 100%; padding: 0.75rem; margin-bottom: 1.5rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+    .contact-form button { display: block; width: 100%; padding: 0.75rem; background-color: #007acc; color: #fff; font-size: 1rem; border: none; border-radius: 4px; cursor: pointer; transition: background-color 0.3s; }
+    .contact-form button:hover { background-color: #005fa3; }
+
+    /* Footer */
+    footer { background-color: #333; color: #fff; text-align: center; padding: 2rem 0; margin-top: 2rem; }
+    footer a { color: #007acc; }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .hero p { font-size: 1rem; }
+      #about .profile { flex-direction: column; text-align: center; }
+      #about img { margin-bottom: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Portfolio</div>
+        <div class="nav-links">
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home">
+    <div class="hero">
+      <div class="hero-content container">
+        <h1>Hi, Paul Benedict P. Parma</h1>
+        <p>I'm a BSIT student from University of Perpetual Help System DALTA.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="container">
+    <div class="profile">
+      <img src="Screenshot 2024-10-12 8.26.16 PM.png" alt="Your Profile Picture">
+      <div class="bio">
+        <h2>Paul Benedict P. Parma</h2>
+        <p>I'm an IT student at the University of Perpetual Help System DALTA. I love building projects, listening to music, watching F1 races, and gaming.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="container">
+    <div class="skills-box">
+      <h2>My Skills</h2>
+      <div class="skills-list">
+        <div class="skill-item">HTML</div>
+        <div class="skill-item">CSS</div>
+        <div class="skill-item">JavaScript</div>
+        <div class="skill-item">Java</div>
+        <div class="skill-item">Node.js</div>
+        <!-- Add more skills as needed -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="container">
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <img src="6881ac9f-a376-407e-aeba-7ced762fb42b.jpeg" alt="Endless Car Game">
+        <div class="project-card-content">
+          <h3>Endless Car Game</h3>
+          <p>I developed this game as my final project for programming.</p>
+          <a href="https://pao11803.github.io/finals-final/" target="_blank" rel="noopener">View Project</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="project2-thumbnail.jpg" alt="Project 2">
+        <div class="project-card-content">
+          <h3>Project Title 2</h3>
+          <p>Short description of the project, technologies used, and your role.</p>
+          <a href="https://github.com/PaulBenedictParma/project2" target="_blank" rel="noopener">View Project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="container">
+    <h2>Contact Me</h2>
+    <form class="contact-form" action="mailto:your.email@example.com" method="post" enctype="text/plain">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Your Name" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Your Email" required>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Paul Benedict P. Parma. All rights reserved. | <a href="#home">Back to Top</a></p>
+  </footer>
+</body>
+</html>
